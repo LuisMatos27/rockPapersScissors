@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock..Papers...Scissors</title>
+</head>
+<body>
+    
+    <script>
+        console.log("Hello World")
+
+        /*Defining Rock, Papers and Scissors variables*/
+        let rock = 0;
+        let papers = 1;
+        let Scissors = 2;
+        let humanScore = 0;
+        let computerScore = 0;
+
+        /*Helper function to define random whole number  0,1,2,3 etc*/
+        function getRandomInt(max)
+        {
+            return Math.floor(Math.random() * max);
+        }
+        /*Getting user choice  */
+        function getHumanChoice(escolhaRandomica)
+        {
+            
+            if(escolhaRandomica === 0)
+            {
+                escolhaRandomica = "Rock"   
+                            
+            }
+            else if(escolhaRandomica === 1)
+            {
+                escolhaRandomica = "Papers"  
+                            
+            }
+            else
+            {
+                escolhaRandomica = "Scissors" 
+                             
+            }
+
+            return escolhaRandomica;
+            
+        }
+        /*Get de computer choice*/
+        function getComputerChoice()
+        {
+            escolhaRandomica = getRandomInt(3);
+
+            if(escolhaRandomica === 0)
+            {
+                escolhaRandomica = "Rock"
+                
+            }
+            else if(escolhaRandomica === 1)
+            {
+                escolhaRandomica = "Papers"
+                
+            }
+            else
+            {
+                escolhaRandomica = "Scissors"
+                
+            }
+
+            return escolhaRandomica;
+            
+        }
+        
+        /*Play a round logic*/ 
+        function playRound(humanChoice,computerChoice)
+        {
+            humanChoice = humanChoice.toLowerCase();
+            computerChoice = computerChoice.toLowerCase();
+
+            if(humanChoice ==="rock" && computerChoice === "paper")
+            {
+                console.log("Computer wins!!!..Paper beats Rock");
+                computerScore++;
+            }
+            else if(humanChoice ==="paper" && computerChoice === "scissors")
+            {
+                console.log("Computer wins!!!..Scissors beats Paper");
+                computerScore++;
+            }
+             else if(humanChoice ==="scissors" && computerChoice === "rock")
+            {
+                console.log("Computer wins!!!..Rock beats Scissors");
+                computerScore++;
+            }
+
+            else if(humanChoice ==="rock" && computerChoice === "scissors")
+            {
+                console.log("User wins!!!..Rock beats Scissors");
+                humanScore++;
+            }
+            else if(humanChoice ==="paper" && computerChoice === "rock")
+            {
+                console.log("User wins!!!..Paper beats Rock");
+                humanScore++;
+            }
+             else if(humanChoice ==="scissors" && computerChoice === "paper")
+            {
+                console.log("User wins!!!..Scissors beats Paper");
+                humanScore++;
+            }
+            else{
+                console.log("Ohhh! Its a Draw .No one Wins")
+                
+            }
+
+
+        }
+        
+
+            
+        //Asking users input to compare with computer and play 5 rounds
+        for (let i = 0; i < 5; i++) {
+        let userInput = prompt("Round " + (i+1) + ": Choose 0 -> Rock, 1 -> Paper, 2 -> Scissors");
+        const humanSelection = getHumanChoice(parseInt(userInput));
+        const computerSelection = getComputerChoice();
+        
+        console.log("User choice: " + humanSelection);
+        console.log("Computer choice: " + computerSelection);
+
+        playRound(humanSelection, computerSelection);
+        }     
+
+        console.log("Computer Choice: " + getComputerChoice())
+
+        /*Resume of play*/
+
+         console.log("We finish playing the scores are:\n User: " + humanScore + " points. \n Computer: " + computerScore + " points." )
+        if(humanScore > computerScore)
+        {
+            console.log("Congratulations User you are the Winner!")
+        }
+        else if(computerScore > humanScore)
+        {
+            console.log("Congratulations Computer you are the Winner!")
+        }
+        else
+        {
+            console.log("Well played both its a draw!")
+        }
+
+        
+    </script>
+</body>
+</html>
